@@ -1,0 +1,767 @@
+/* =========================================================
+   ADITYA BIRLA CHEMICALS
+   COMMON WEBSITE STYLES
+   Header + Navigation + Shared Page Shell
+   ========================================================= */
+
+/* =========================================================
+   01. ROOT VARIABLES
+========================================================= */
+
+:root {
+  --abc-primary: #049d90;
+  --abc-primary-dark: #037f75;
+  --abc-primary-deep: #02665f;
+  --abc-primary-light: #55c8bd;
+  --abc-primary-soft: #e8f5f3;
+
+  --abc-accent: #ff8a2b;
+  --abc-accent-dark: #e87518;
+
+  --abc-black: #171719;
+  --abc-black-soft: #202023;
+  --abc-black-light: #303034;
+
+  --abc-white: #ffffff;
+  --abc-off-white: #fafafa;
+  --abc-paper: #f5f5f4;
+  --abc-light: #eeeeed;
+
+  --abc-text: #202023;
+  --abc-text-soft: #444448;
+  --abc-muted: #707075;
+  --abc-muted-light: #96969b;
+
+  --abc-border: #e2e4e3;
+  --abc-border-dark: #343438;
+
+  --container: 1240px;
+  --header-height: 78px;
+
+  --radius-small: 8px;
+  --radius-medium: 14px;
+  --radius-large: 24px;
+
+  --shadow-soft: 0 10px 35px rgba(0, 0, 0, 0.07);
+  --shadow-medium: 0 18px 55px rgba(0, 0, 0, 0.11);
+  --shadow-dark: 0 18px 50px rgba(0, 0, 0, 0.25);
+
+  --transition-fast: 180ms ease;
+  --transition: 280ms ease;
+  --transition-slow: 500ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* =========================================================
+   02. GLOBAL RESET
+========================================================= */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  min-height: 100vh;
+  background: var(--abc-white);
+  color: var(--abc-text);
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body.menu-open {
+  overflow: hidden;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  border: 0;
+}
+
+a {
+  color: inherit;
+}
+
+::selection {
+  background: var(--abc-primary);
+  color: var(--abc-white);
+}
+
+/* =========================================================
+   03. SHARED SITE HEADER
+========================================================= */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+
+  width: 100%;
+
+  background: rgba(255, 255, 255, 0.98);
+  color: var(--abc-text);
+
+  border-bottom: 1px solid #e8eae9;
+
+  box-shadow: 0 3px 18px rgba(0, 0, 0, 0.045);
+
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+
+  transition:
+    background var(--transition),
+    box-shadow var(--transition),
+    border-color var(--transition);
+}
+
+.site-header.is-scrolled {
+  background: rgba(255, 255, 255, 0.99);
+
+  border-bottom-color: #e5e7e6;
+
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.07);
+}
+
+.header-inner {
+  width: min(calc(100% - 48px), var(--container));
+  min-height: var(--header-height);
+
+  margin-inline: auto;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 28px;
+}
+
+/* Header layout adjustments for smaller desktop screens */
+
+@media (max-width: 1200px) {
+  .header-inner {
+    width: min(calc(100% - 40px), var(--container));
+    gap: 18px;
+  }
+}
+
+/* Tablet and mobile header layout */
+
+@media (max-width: 1100px) {
+  :root {
+    --header-height: 70px;
+  }
+
+  .header-inner {
+    min-height: var(--header-height);
+  }
+}
+
+/* Keep the header compact on smaller tablets */
+
+@media (max-width: 800px) {
+  .header-inner {
+    width: calc(100% - 32px);
+  }
+}
+
+/* Final header sizing for small mobile screens */
+
+@media (max-width: 520px) {
+  :root {
+    --header-height: 66px;
+  }
+
+  .header-inner {
+    width: calc(100% - 24px);
+  }
+}
+
+/* =========================================================
+   04. BRAND / LOGO
+========================================================= */
+
+.brand {
+  flex: 0 0 auto;
+
+  display: inline-flex;
+  align-items: center;
+
+  width: 145px;
+
+  text-decoration: none;
+
+  transition:
+    opacity var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.brand img {
+  width: 100%;
+  height: auto;
+
+  object-fit: contain;
+}
+
+.brand:hover {
+  opacity: 0.88;
+}
+
+.brand:active {
+  transform: scale(0.98);
+}
+
+/* Logo sizing on smaller desktop screens */
+
+@media (max-width: 1200px) {
+  .brand {
+    width: 132px;
+  }
+}
+
+/* Tablet logo sizing */
+
+@media (max-width: 800px) {
+  .brand {
+    width: 125px;
+  }
+}
+
+/* Smaller logo for mobile screens */
+
+@media (max-width: 520px) {
+  .brand {
+    width: 112px;
+  }
+}
+
+/* =========================================================
+   05. DESKTOP NAVIGATION
+========================================================= */
+
+.desktop-navigation {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 4px;
+
+  margin-left: auto;
+}
+
+.nav-link {
+  position: relative;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 42px;
+
+  padding: 8px 13px;
+
+  color: var(--abc-text);
+
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+
+  text-decoration: none;
+  white-space: nowrap;
+
+  border-radius: 6px;
+
+  transition:
+    color var(--transition-fast),
+    background var(--transition-fast);
+}
+
+.nav-link::after {
+  content: "";
+
+  position: absolute;
+
+  left: 13px;
+  right: 13px;
+  bottom: 3px;
+
+  height: 2px;
+
+  background: var(--abc-primary);
+
+  transform: scaleX(0);
+  transform-origin: center;
+
+  transition: transform var(--transition-fast);
+}
+
+.nav-link:hover {
+  color: var(--abc-primary-dark);
+  background: rgba(4, 157, 144, 0.05);
+}
+
+.nav-link:hover::after,
+.nav-link.is-active::after {
+  transform: scaleX(1);
+}
+
+.nav-link.is-active {
+  color: var(--abc-primary-dark);
+}
+
+/* Desktop navigation spacing on smaller screens */
+
+@media (max-width: 1200px) {
+  .desktop-navigation {
+    gap: 1px;
+  }
+
+  .nav-link {
+    padding-inline: 10px;
+    font-size: 12px;
+  }
+
+  .nav-link::after {
+    left: 10px;
+    right: 10px;
+  }
+}
+
+/* Hide desktop navigation when the mobile menu takes over */
+
+@media (max-width: 1100px) {
+  .desktop-navigation {
+    display: none;
+  }
+}
+
+/* =========================================================
+   06. HEADER ACTIONS
+========================================================= */
+
+.header-actions {
+  flex: 0 0 auto;
+
+  display: flex;
+  align-items: center;
+
+  gap: 10px;
+}
+
+.header-job-link,
+.header-apply-button {
+  min-height: 40px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 8px 16px;
+
+  border-radius: 5px;
+
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+
+  text-decoration: none;
+  white-space: nowrap;
+
+  transition:
+    background var(--transition-fast),
+    color var(--transition-fast),
+    border-color var(--transition-fast),
+    transform var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+/* Find Jobs link */
+
+.header-job-link {
+  color: var(--abc-primary-dark);
+
+  border: 1px solid var(--abc-primary);
+  background: var(--abc-white);
+}
+
+.header-job-link:hover {
+  background: var(--abc-primary-soft);
+
+  border-color: var(--abc-primary-dark);
+
+  color: var(--abc-primary-deep);
+}
+
+/* Apply Now button */
+
+.header-apply-button {
+  color: var(--abc-white);
+
+  background: var(--abc-primary);
+  border: 1px solid var(--abc-primary);
+}
+
+.header-apply-button:hover {
+  background: var(--abc-accent);
+
+  border-color: var(--abc-accent);
+
+  color: var(--abc-white);
+
+  box-shadow: 0 7px 22px rgba(255, 138, 43, 0.2);
+
+  transform: translateY(-1px);
+}
+
+.header-job-link:active,
+.header-apply-button:active {
+  transform: translateY(0);
+}
+
+/* Header button sizing on smaller desktop screens */
+
+@media (max-width: 1200px) {
+  .header-job-link,
+  .header-apply-button {
+    padding-inline: 13px;
+    font-size: 11px;
+  }
+}
+
+/* Header actions are replaced by the mobile navigation */
+
+@media (max-width: 1100px) {
+  .header-actions {
+    display: none;
+  }
+}
+
+/* =========================================================
+   07. MOBILE MENU BUTTON
+========================================================= */
+
+.menu-toggle {
+  display: none;
+
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+
+  gap: 5px;
+
+  background: transparent;
+
+  cursor: pointer;
+
+  border-radius: 6px;
+}
+
+.menu-toggle:hover {
+  background: rgba(4, 157, 144, 0.07);
+}
+
+.menu-toggle span {
+  display: block;
+
+  width: 21px;
+  height: 2px;
+
+  background: var(--abc-text);
+
+  border-radius: 2px;
+
+  transition:
+    transform var(--transition),
+    opacity var(--transition),
+    width var(--transition);
+}
+
+/* Hamburger icon transforms into a close icon */
+
+.menu-toggle.is-open span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.menu-toggle.is-open span:nth-child(2) {
+  opacity: 0;
+  width: 0;
+}
+
+.menu-toggle.is-open span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* Show the menu button on tablet and mobile */
+
+@media (max-width: 1100px) {
+  .menu-toggle {
+    display: flex;
+  }
+}
+
+/* Slightly smaller menu button on mobile */
+
+@media (max-width: 520px) {
+  .menu-toggle {
+    width: 42px;
+    height: 42px;
+    flex-basis: 42px;
+  }
+}
+
+/* =========================================================
+   08. MOBILE NAVIGATION
+========================================================= */
+
+.mobile-navigation {
+  display: none;
+
+  width: 100%;
+
+  padding: 8px 24px 24px;
+
+  background: var(--abc-white);
+
+  border-top: 1px solid #eeeeee;
+
+  box-shadow: 0 18px 35px rgba(0, 0, 0, 0.08);
+
+  max-height: calc(100vh - var(--header-height));
+
+  overflow-y: auto;
+}
+
+.mobile-navigation.is-open {
+  display: flex;
+  flex-direction: column;
+}
+
+.mobile-nav-link,
+.mobile-job-link,
+.mobile-apply-button {
+  width: 100%;
+  min-height: 48px;
+
+  display: flex;
+  align-items: center;
+
+  padding: 12px 4px;
+
+  border-bottom: 1px solid #eeeeee;
+
+  color: var(--abc-text-soft);
+
+  font-size: 14px;
+  font-weight: 600;
+
+  text-decoration: none;
+
+  transition:
+    color var(--transition-fast),
+    padding-left var(--transition-fast),
+    background var(--transition-fast);
+}
+
+.mobile-nav-link:hover,
+.mobile-job-link:hover {
+  color: var(--abc-primary-dark);
+  padding-left: 8px;
+}
+
+.mobile-nav-link.is-active,
+.mobile-job-link.is-active {
+  color: var(--abc-primary-dark);
+}
+
+/* Mobile Apply Now button */
+
+.mobile-apply-button {
+  justify-content: center;
+
+  margin-top: 16px;
+
+  min-height: 46px;
+
+  border: 1px solid var(--abc-primary);
+  border-radius: 5px;
+
+  background: var(--abc-primary);
+
+  color: var(--abc-white);
+}
+
+.mobile-apply-button:hover {
+  background: var(--abc-accent);
+
+  border-color: var(--abc-accent);
+
+  color: var(--abc-white);
+
+  padding-left: 4px;
+}
+
+/* Keep the mobile menu hidden until the mobile layout is active */
+
+@media (max-width: 1100px) {
+  .mobile-navigation {
+    display: none;
+  }
+
+  .mobile-navigation.is-open {
+    display: flex;
+  }
+}
+
+/* Tablet navigation spacing */
+
+@media (max-width: 800px) {
+  .mobile-navigation {
+    padding-inline: 16px;
+  }
+}
+
+/* Compact mobile navigation spacing and text */
+
+@media (max-width: 520px) {
+  .mobile-navigation {
+    padding: 6px 12px 18px;
+  }
+
+  .mobile-nav-link,
+  .mobile-job-link,
+  .mobile-apply-button {
+    min-height: 46px;
+    font-size: 13px;
+  }
+}
+
+/* =========================================================
+   09. DYNAMIC PAGE CONTENT / COMMON PAGE SHELL
+========================================================= */
+
+.page-content {
+  position: relative;
+
+  min-height: 60vh;
+
+  background: var(--abc-white);
+}
+
+/* Loading state while a page is being displayed */
+
+.page-loading {
+  min-height: 60vh;
+
+  display: grid;
+  place-items: center;
+
+  padding: 80px 24px;
+
+  background: var(--abc-white);
+}
+
+.page-loading-inner {
+  display: flex;
+  align-items: center;
+
+  gap: 14px;
+
+  color: var(--abc-muted);
+
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+/* Loading spinner */
+
+.page-loading-spinner {
+  width: 20px;
+  height: 20px;
+
+  border: 2px solid var(--abc-border);
+  border-top-color: var(--abc-primary);
+
+  border-radius: 50%;
+
+  animation: abc-spin 800ms linear infinite;
+}
+
+/* Spinner animation */
+
+@keyframes abc-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* =========================================================
+   10. COMMON PAGE CONTAINER
+========================================================= */
+
+.page-content > .container,
+.page-content .container {
+  width: min(calc(100% - 48px), var(--container));
+
+  margin-inline: auto;
+}
+
+/* =========================================================
+   11. ACCESSIBILITY / FOCUS STATES
+========================================================= */
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--abc-primary);
+  outline-offset: 3px;
+}
+
+/* =========================================================
+   12. REDUCED MOTION
+   Respect the visitor's motion accessibility preference.
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

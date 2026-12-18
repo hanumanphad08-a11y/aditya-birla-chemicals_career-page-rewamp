@@ -1,0 +1,126 @@
+<!-- ============================================================ -->
+<!--              ADITYA BIRLA CHEMICALS CHATBOT                  -->
+<!-- ============================================================ -->
+
+<!-- Chatbot Floating Icon / Launcher -->
+
+<button type="button" class="chatbot-toggle" id="chatbot-toggle" aria-label="Open careers assistant"
+    aria-expanded="false" aria-controls="chatbot-panel">
+
+    <span class="chatbot-icon" aria-hidden="true">
+
+        <svg viewBox="0 0 24 24" fill="none">
+
+            <path
+                d="M20 11.5C20 15.09 16.42 18 12 18C10.83 18 9.72 17.79 8.73 17.42L4 19L5.35 15.58C4.5 14.46 4 13.04 4 11.5C4 7.91 7.58 5 12 5C16.42 5 20 7.91 20 11.5Z"
+                stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" />
+
+            <path d="M12 8L12.8 10.2L15 11L12.8 11.8L12 14L11.2 11.8L9 11L11.2 10.2L12 8Z" fill="currentColor" />
+
+        </svg>
+
+    </span>
+
+    <span class="chatbot-toggle-label">Ask ABC</span>
+
+</button>
+
+
+<!-- Chatbot Main Panel -->
+
+<section class="chatbot-panel" id="chatbot-panel" aria-hidden="true"
+    aria-label="Aditya Birla Chemicals Careers Assistant" aria-describedby="chatbot-welcome">
+
+
+    <!-- Chatbot Header -->
+
+    <div class="chatbot-header">
+
+        <div class="chatbot-brand">
+
+            <div class="chatbot-avatar">
+
+                <img src="assets/icons/ab-logo.png" alt="">
+
+            </div>
+
+            <div class="chatbot-heading">
+
+                <strong>ABC Careers Assistant</strong>
+
+                <span class="chatbot-status">
+
+                    <span class="status-dot"></span>
+
+                    Here to help you
+
+                </span>
+
+            </div>
+
+        </div>
+
+        <button type="button" class="chatbot-close" id="chatbot-close" aria-label="Close careers assistant">×</button>
+
+    </div>
+
+
+    <!-- Chatbot Messages -->
+
+    <div class="chatbot-messages" id="chatbot-messages" aria-live="polite" aria-relevant="additions"
+        aria-atomic="false">
+
+        <div class="chat-message bot-message" id="chatbot-welcome">
+
+            <span>
+                Hello! 👋 Welcome to Aditya Birla Chemicals Careers.
+                I'm here to help you discover career opportunities,
+                explore our workplace and learn more about life at ABC.
+                What would you like to know?
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <!-- Chatbot Quick Action Buttons -->
+
+    <div class="chatbot-quick-actions">
+
+        <p class="chatbot-quick-title">Explore topics</p>
+
+        <button type="button" data-action="jobs">💼 Find Jobs</button>
+        <button type="button" data-action="life">🌱 Life at ABC</button>
+        <button type="button" data-action="inclusion">🤝 Inclusion</button>
+        <button type="button" data-action="early">🎓 Early Careers</button>
+        <button type="button" data-action="values">✨ Our Values</button>
+        <button type="button" data-action="about">🏢 About ABC</button>
+        <button type="button" data-action="contact">✉️ Contact Us</button>
+
+    </div>
+
+
+    <!-- Chatbot User Input Form -->
+
+    <form class="chatbot-form" id="chatbot-form">
+
+        <input type="text" id="chatbot-input" class="chatbot-input" placeholder="Type your question here..."
+            autocomplete="off" enterkeyhint="send" aria-label="Type your question" required>
+
+        <button type="submit" class="chatbot-send" aria-label="Send message">➤</button>
+
+    </form>
+
+
+    <!-- Chatbot Footer Note -->
+
+    <div class="chatbot-footer-note">
+
+        Aditya Birla Chemicals · Careers
+
+    </div>
+
+</section>
+
+<!-- ==================== END CHATBOT ==================== -->
